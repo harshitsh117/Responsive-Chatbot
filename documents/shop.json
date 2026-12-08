@@ -1,0 +1,127 @@
+{
+    "products": [
+        {
+            "id": 1,
+            "name": "Black Running Shoes",
+            "brand": "Nike",
+            "category": "Shoes",
+            "color": "Black",
+            "price": 2999,
+            "stock": 12,
+            "image": "https://encrypted-tbn2.gstatic.com/shopping?q=tbn:ANd9GcRdLHe0OvZsraIV6iUiKcY46KLzj5HdI2Wk61WrTJk4pKDe1RCvlf5LpUALy-nKgY-fXNb5s4K0urw9wirNl4fhjymJ5_xTHGCKaWsf1iyNmWBQPdFCgF00KPk",
+            "description": "Black running shoes for men. Lightweight and comfortable shoes suitable for running, gym workouts, exercise and daily use."
+        },
+        {
+            "id": 2,
+            "name": "White Sports Shoes",
+            "brand": "Adidas",
+            "category": "Shoes",
+            "color": "White",
+            "price": 3499,
+            "stock": 8,
+            "image": "https://encrypted-tbn3.gstatic.com/shopping?q=tbn:ANd9GcQ99_E_HSFmzBRIs1HShEwfhKwrBWhhVQNmtQovf7Y98f-9qmpC3vgPOMS_-ovjoEBHirgvb7QJ4-oGGa7FbR6rjAQleGU",
+            "description": "White sports shoes for men and women. Comfortable footwear suitable for walking, running, exercise and everyday activities."
+        },
+        {
+            "id": 3,
+            "name": "Black Casual Shoes",
+            "brand": "Puma",
+            "category": "Shoes",
+            "color": "Black",
+            "price": 2499,
+            "stock": 15,
+            "image": "https://images.puma.com/image/upload/f_auto,q_auto,b_rgb:fafafa,w_750,h_750/global/399844/02/fnd/IND/fmt/png/Court-Shatter-Low-Sneakers",
+            "description": "Black casual shoes with a comfortable design. Suitable for daily wear, walking, college, office and casual activities."
+        },
+        {
+            "id": 4,
+            "name": "Samsung Galaxy A55",
+            "brand": "Samsung",
+            "category": "Mobile Phone",
+            "price": 29999,
+            "stock": 12,
+            "image": "https://images.fonearena.com/blog/wp-content/uploads/2024/03/Samsung-Galaxy-A55_fonearena-1-1024x681.jpg",
+            "description": "Samsung Galaxy A55 5G smartphone with AMOLED display, 5G connectivity, powerful processor and excellent camera. Suitable for gaming, photography, entertainment and everyday use."
+        },
+        {
+            "id": 5,
+            "name": "POCO X7 Pro",
+            "brand": "POCO",
+            "category": "Mobile Phone",
+            "price": 24999,
+            "stock": 10,
+            "image": "https://rukminim2.flixcart.com/image/1536/1536/xif0q/mobile/a/m/q/-original-imahe395rp8tbhut.jpeg?q=90",
+            "description": "POCO X7 Pro gaming smartphone with powerful performance, AMOLED display, high refresh rate, large battery and fast charging. Suitable for gaming and demanding applications."
+        },
+        {
+            "id": 6,
+            "name": "Infinix GT 30 Pro",
+            "brand": "Infinix",
+            "category": "Mobile Phone",
+            "price": 29999,
+            "stock": 7,
+            "image": "https://infinixmobiles.in/cdn/shop/files/GT_30_PRO_Dark_Flare-1_914d43d1-8086-48c2-9da5-75b57b4c45b8.webp?v=1767680484&width=2000",
+            "description": "Infinix GT 30 Pro gaming phone with high refresh rate display, gaming performance, large battery and fast charging. Designed for mobile gaming and entertainment."
+        },
+        {
+            "id": 7,
+            "name": "Dell Inspiron 15",
+            "brand": "Dell",
+            "category": "Laptop",
+            "price": 55999,
+            "stock": 6,
+            "image": "https://rukminim2.flixcart.com/image/1536/1536/xif0q/computer/e/0/d/-original-imahzv9hvf5hxget.jpeg?q=90",
+            "description": "Dell Inspiron 15 laptop for students, office work, programming and everyday use. Laptop with strong performance and a large display."
+        },
+        {
+            "id": 8,
+            "name": "ASUS TUF Gaming Laptop",
+            "brand": "ASUS",
+            "category": "Laptop",
+            "price": 74999,
+            "stock": 5,
+            "image": "https://rukminim2.flixcart.com/image/1536/1536/xif0q/computer/y/t/y/-enriched-transparent-original-imahgfdfmfhfsqy8.png?q=90",
+            "description": "ASUS TUF gaming laptop designed for gaming and demanding applications. High performance laptop suitable for gaming, programming, video editing and entertainment."
+        },
+        {
+            "id": 9,
+            "name": "Lenovo LOQ Gaming Laptop",
+            "brand": "Lenovo",
+            "category": "Laptop",
+            "price": 69999,
+            "stock": 4,
+            "image": "https://encrypted-tbn1.gstatic.com/shopping?q=tbn:ANd9GcTSB1dnx2JU_yJjr2ELSdWOyiZaLt6U3qH3vKbzUpVw04aHtZ06_E1SkRekOyo-U-aBbJyfXIvBhFv4jIl-H865l4Iqc6yqyAN8FDXXJ_U7feH1XFH3IAJPLg",
+            "description": "Lenovo LOQ gaming laptop with powerful hardware for gaming, programming and demanding applications. Suitable for gamers and creators."
+        },
+        {
+            "id": 10,
+            "name": "Apple iPad Air",
+            "brand": "Apple",
+            "category": "Tablet",
+            "price": 59999,
+            "stock": 9,
+            "image": "https://encrypted-tbn2.gstatic.com/shopping?q=tbn:ANd9GcR-WFpGUKbYxYSIHRhRR3FfF2Q3WdUZD-2CUMBCIVIcsFOAvXB6K_BZM3WZrmRMtJadNpFGQBTHJP7nGebBhOwZTwus8IkU36mmNPN2iz754EqCA4pzs1EAvA",
+            "description": "Apple iPad Air tablet with powerful performance and a high quality display. Suitable for gaming, studying, entertainment, drawing, productivity and everyday use."
+        },
+        {
+            "id": 11,
+            "name": "Apple iPad Pro",
+            "brand": "Apple",
+            "category": "Tablet",
+            "price": 99999,
+            "stock": 5,
+            "image": "https://encrypted-tbn0.gstatic.com/shopping?q=tbn:ANd9GcSvy41k4BMh1DEacPSsuB2_EYX-OuMy7JAdJmcORYDM-GeJyyXZomIEj-XSwNG1scwD6HYWjtumuCaVLWYeexXBOp0cUp3CAbUFMFMutYg",
+            "description": "Apple iPad Pro premium tablet with powerful performance and high quality display. Suitable for gaming, professional work, video editing, creative applications and entertainment."
+        },
+        {
+            "id": 12,
+            "name": "Boat Airdopes 141",
+            "brand": "Boat",
+            "category": "Earbuds",
+            "price": 1299,
+            "stock": 20,
+            "image": "https://www.boat-lifestyle.com/cdn/shop/files/Artboard1_62825ddf-c654-4921-92b3-2bdfb29c8d24_800x.jpg?v=1745907275",
+            "description": "Wireless Bluetooth earbuds with charging case. Suitable for music, calls, gaming, entertainment and everyday use."
+        }
+    ]
+}

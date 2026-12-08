@@ -1,0 +1,135 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>{{ product.name }} - SmartCart</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/home.css') }}">
+
+    <style>
+
+        .product-detail {
+            padding: 20px;
+        }
+
+        .back-button {
+            display: inline-block;
+            margin-bottom: 20px;
+            color: #6546e8;
+            text-decoration: none;
+        }
+
+        .detail-image {
+            width: 100%;
+            height: 280px;
+            object-fit: contain;
+            background: #f7f7fb;
+            border-radius: 15px;
+        }
+
+        .detail-info {
+            margin-top: 22px;
+        }
+
+        .detail-info h1 {
+            font-size: 23px;
+            margin-bottom: 8px;
+        }
+
+        .detail-brand {
+            color: #777;
+            font-size: 14px;
+        }
+
+        .detail-price {
+            color: #6546e8;
+            font-size: 25px;
+            font-weight: bold;
+            margin: 15px 0;
+        }
+
+        .detail-description {
+            color: #666;
+            font-size: 14px;
+            line-height: 1.7;
+            margin-top: 15px;
+        }
+
+        .detail-stock {
+            color: #16a34a;
+            margin: 12px 0;
+        }
+
+        .detail-cart {
+            width: 100%;
+            padding: 15px;
+            margin-top: 20px;
+            background: #6546e8;
+            color: white;
+            border: none;
+            border-radius: 10px;
+            font-size: 15px;
+        }
+
+    </style>
+
+</head>
+
+<body>
+
+    <div class="product-detail">
+
+        <a href="/" class="back-button">
+            ← Back to SmartCart
+        </a>
+
+        <img
+            src="{{ product.image }}"
+            alt="{{ product.name }}"
+            class="detail-image"
+        >
+
+        <div class="detail-info">
+
+            <p class="detail-brand">
+                {{ product.brand }} · {{ product.category }}
+            </p>
+
+            <h1>{{ product.name }}</h1>
+
+            <div class="detail-price">
+                ₹{{ "{:,}".format(product.price) }}
+            </div>
+
+            <p class="detail-stock">
+                {% if product.stock > 0 %}
+                    ✓ In Stock ({{ product.stock }} available)
+                {% else %}
+                    Out of Stock
+                {% endif %}
+            </p>
+
+            <h3>Product Description</h3>
+
+            <p class="detail-description">
+                {{ product.description }}
+            </p>
+
+            <button class="detail-cart">
+                Add to Cart
+            </button>
+
+        </div>
+
+    </div>
+
+</body>
+</html>

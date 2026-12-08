@@ -1,0 +1,119 @@
+
+/* =====================================
+   CHAT MESSAGES
+===================================== */
+
+.message {
+    max-width: 88%;
+    padding: 10px 12px;
+    margin-bottom: 12px;
+    border-radius: 12px;
+    font-size: 13px;
+    line-height: 1.5;
+    overflow-wrap: anywhere;
+}
+
+.user-message {
+    margin-left: auto;
+    background: #6546e8;
+    color: white;
+    border-bottom-right-radius: 3px;
+}
+
+.bot-message {
+    margin-right: auto;
+    background: white;
+    color: #222222;
+    border: 1px solid #eeeeee;
+    border-bottom-left-radius: 3px;
+}
+
+.message-text {
+    white-space: pre-wrap;
+}
+
+.loading-message {
+    color: #777777;
+    font-style: italic;
+}
+
+
+/* =====================================
+   PRODUCT SEARCH RESULTS
+===================================== */
+
+.product-results {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    margin: 8px 0 15px;
+}
+
+.product-results > h4 {
+    font-size: 13px;
+    color: #6546e8;
+    margin-bottom: 2px;
+}
+
+.chat-product-card {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+
+    padding: 10px;
+
+    background: white;
+
+    border: 1px solid #e8e5f2;
+    border-radius: 12px;
+
+    width: 100%;
+    min-width: 0;
+}
+
+.chat-product-image {
+    width: 75px;
+    height: 75px;
+
+    flex-shrink: 0;
+
+    object-fit: contain;
+
+    border-radius: 8px;
+
+    background: #f7f6fb;
+}
+
+.chat-product-details {
+    flex: 1;
+    min-width: 0;
+}
+
+.chat-product-details h4 {
+    font-size: 12px;
+    margin-bottom: 5px;
+    color: #222222;
+}
+
+.chat-product-details p {
+    font-size: 10px;
+    color: #777777;
+    margin: 3px 0;
+}
+
+.chat-product-details strong {
+    display: block;
+    font-size: 14px;
+    color: #6546e8;
+    margin-top: 5px;
+}
+
+
+/* =====================================
+   DISABLED SEND BUTTON
+===================================== */
+
+.chat-input-area button:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+}
