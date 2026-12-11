@@ -1,11 +1,12 @@
+
 from flask import Flask, render_template, request, jsonify
 import json
 import os
-from dotenv import load_dotenv
-from google import genai
 import time
-import os
+
 from dotenv import load_dotenv
+from openai import OpenAI
+
 # =========================================================
 # APP SETUP
 # =========================================================
@@ -14,15 +15,18 @@ app = Flask(__name__)
 
 load_dotenv()
 
-API_KEY = os.getenv("GEMINI_API_KEY")
-client = genai.Client(api_key=API_KEY) if API_KEY else None
+API_KEY = os.getenv("GROQ_API_KEY")
+
+client = OpenAI(
+    api_key=API_KEY,
+    base_url="https://api.groq.com/openai/v1"
+) if API_KEY else None
 
 if not API_KEY:
-    print("WARNING: GEMINI_API_KEY not found in .env file")
+    print("WARNING: GROQ_API_KEY not found.")
 
-client = genai.Client(api_key=API_KEY) if API_KEY else None
+MODEL = "openai/gpt-oss-20b"
 
-MODEL = "gemini-3.6-flash"
 
 
 # =========================================================
@@ -205,15 +209,15 @@ def find_matching_products(question):
     return matched_products
 
 
+
 # =========================================================
-# GEMINI RESPONSE
+# GROQ AI RESPONSE
 # =========================================================
 
 def generate_ai_response(question, matched_products):
 
     if not client:
-
-        return "SmartCart AI is not configured correctly. Please check your GEMINI_API_KEY."
+        return "SmartCart AI is not configured correctly. Please check your GROQ_API_KEY."
 
     product_information = ""
 
@@ -237,9 +241,8 @@ Description: {product.get("description")}
         product_information = "No matching products were found."
 
 
-
     prompt = f"""
-You are SmartCart Store's professional shopping assistant.
+You are SmartCart Store's friendly and intelligent shopping assistant.
 
 Customer question:
 {question}
@@ -247,37 +250,56 @@ Customer question:
 Matching products:
 {product_information}
 
-Rules:
+Your responsibilities:
 
-1. Answer naturally and conversationally.
-2. If matching products exist, briefly introduce the results.
-3. Do not describe individual products.
-4. Do not list product names, prices, stock or specifications
-   in your text response.
-5. The frontend will display product details separately
-   in individual product cards.
-6. Never invent products, prices or availability.
-7. If no matching products are found, politely explain that
-   no matching products are available.
-8. Keep your response within 1-2 short sentences.
+1. Handle greetings naturally.
+   If the customer says hello, hi, hey, or asks how
+   you are, respond warmly and conversationally.
+
+2. Handle general conversations.
+   Answer simple questions naturally when they are
+   relevant to the shopping experience.
+
+3. Handle product searches.
+   If matching products exist, briefly introduce
+   the results.
+
+4. Product information:
+   Do not list product names, prices, stock or
+   specifications in your text response.
+   The frontend displays product details separately.
+
+5. Never invent products, prices, stock or availability.
+
+6. Only say that no matching products were found
+   when the customer is actually asking to find products
+   and no relevant products match their request.
+
+7. If a question is outside your knowledge or the
+   available store information, politely explain
+   that you cannot confirm the answer.
+
+8. Keep responses natural, friendly and concise.
+   Usually use 1-3 sentences.
 """
+
 
     try:
 
-        response = client.models.generate_content(
+        response = client.responses.create(
             model=MODEL,
-            contents=prompt
+            input=prompt
         )
 
-        if response and response.text:
+        if response and response.output_text:
 
-            return response.text
+            return response.output_text.strip()
 
         return "Sorry, I couldn't generate an answer."
 
     except Exception as error:
 
-        print("GEMINI ERROR:", error)
+        print("GROQ ERROR:", error)
 
         return "Sorry, I couldn't process your request right now."
 
@@ -344,18 +366,17 @@ def chat():
 
         print(f"Product search: {search_time:.3f} seconds")
 
-        # GEMINI RESPONSE
-        gemini_start = time.perf_counter()
+        # GROQ RESPONSE
+        groq_start = time.perf_counter()
 
         answer = generate_ai_response(
             question,
             matched_products
         )
 
-        gemini_time = time.perf_counter() - gemini_start
+        groq_time = time.perf_counter() - groq_start
 
-        print(f"Gemini response: {gemini_time:.3f} seconds")
-
+        print(f"Groq response: {groq_time:.3f} seconds")
         # TOTAL TIME
         total_time = time.perf_counter() - total_start
 
